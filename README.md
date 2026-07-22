@@ -29,7 +29,7 @@ tempcleaner.exe autostart    Register for automatic start at login
 tempcleaner.exe remove       Unregister from automatic start
 ```
 
-Running the executable without arguments performs the cleanup immediately. Every deleted path is printed to the console.
+Running the executable without arguments performs the cleanup immediately.
 
 ## How it works
 
