@@ -6,9 +6,9 @@ No installer, no service, no GUI. A single self-contained `.exe`.
 
 ## Design
 
-Cleanup and scheduling are deliberately kept separate. Running the executable does exactly one thing — clean up and exit. It does not stay resident, and it does not install anything unless you explicitly ask it to.
+Cleanup and scheduling are deliberately kept separate. Running the executable does exactly one thing: clean up and exit. It does not stay resident, and it does not install anything unless you explicitly ask it to.
 
-Autostart is therefore offered as an optional command rather than being wired in at build time. Registering the `Run` key is just one convenient way to trigger the tool; you are free to invoke it however you like — from the Task Scheduler, a logon script, a shortcut, a batch file, or another program. Nothing about the cleanup logic depends on how it was started.
+Autostart is therefore offered as an optional command rather than being wired in at build time. Registering the `Run` key is just one convenient way to trigger the tool. You are free to invoke it however you like. From the Task Scheduler, a logon script, a shortcut, a batch file, or another program. Nothing about the cleanup logic depends on how it was started.
 
 ## Requirements
 
