@@ -4,6 +4,17 @@ A minimal Windows command-line utility written in Go that clears the current use
 
 No installer, no service, no GUI. A single self-contained `.exe`.
 
+## Why
+
+Clearing a temp folder is not a hard problem. The code is short, and doing it by hand
+takes a minute at most. That is precisely why it is worth automating: it is a small,
+repetitive chore that is easy to postpone and even easier to forget, while the folder
+quietly grows in the background.
+
+Handing it to a scheduler removes it from your attention entirely. You get the disk
+space back without thinking about it, and you never spend time on a task that a
+machine can do on its own. Small savings, but they cost nothing once set up.
+
 ## Design
 
 Cleanup and scheduling are deliberately kept separate. Running the executable does exactly one thing: clean up and exit. It does not stay resident, and it does not install anything unless you explicitly ask it to.
