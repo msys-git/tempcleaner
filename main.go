@@ -8,6 +8,7 @@ import (
 )
 
 const PATH = `SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run`
+const KEY_NAME = "TempCleaner"
 
 func autostartEntry() error {
 	key, _, err := registry.CreateKey(
@@ -25,7 +26,7 @@ func autostartEntry() error {
 	if err != nil {
 		return err
 	}
-	return key.SetStringValue("TempCleaner", exe)
+	return key.SetStringValue(KEY_NAME, exe)
 }
 
 func removeAutostartEntry() error {
@@ -39,7 +40,7 @@ func removeAutostartEntry() error {
 	}
 	defer key.Close()
 
-	return key.DeleteValue("TempCleaner")
+	return key.DeleteValue(KEY_NAME)
 }
 
 func autostartExist() bool {
@@ -53,7 +54,7 @@ func autostartExist() bool {
 	}
 	defer key.Close()
 
-	exe, _, err := key.GetStringValue("TempCleaner")
+	exe, _, err := key.GetStringValue(KEY_NAME)
 	if err != nil {
 		return false
 	}
